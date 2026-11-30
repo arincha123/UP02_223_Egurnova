@@ -31,7 +31,6 @@ namespace Toys.Pages
             InitializeComponent();
             PageLoad();
             
-
         }
 
         private void PageLoad()
@@ -63,13 +62,15 @@ namespace Toys.Pages
             if (UserData.curUser != null && UserData.curUser.RoleId == 1)
             {
                 AddProd.Visibility = Visibility.Visible;
+                OrderBtn.Visibility = Visibility.Visible;
             }
 
         }
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.Navigate(new AuthPage());
+
             UserData.curUser = null;
+            NavigationService.Navigate(new AuthPage());
         }
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
@@ -169,15 +170,19 @@ namespace Toys.Pages
 
         private void ProdList_MouseDoubleClick(object sender, MouseButtonEventArgs e)
         {
-            ListBox listBox = sender as ListBox;
-            Products editpr = listBox.SelectedItem as Products;
-
-            if (editpr != null)
+            if (UserData.curUser != null && UserData.curUser.RoleId == 1)
             {
-                var win = new EditForm(editpr);
-                win.ShowDialog();
-                RefreshList();
 
+                ListBox listBox = sender as ListBox;
+                Products editpr = listBox.SelectedItem as Products;
+
+                if (editpr != null)
+                {
+                    var win = new EditForm(editpr);
+                    win.ShowDialog();
+                    RefreshList();
+
+                }
             }
         }
     }

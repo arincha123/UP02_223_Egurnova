@@ -58,7 +58,7 @@
                     Width="120"
                     Height="25"
                     Margin="10"
-                    Content="Войти"/>
+                    Content="Войти" Click="LogInBtn_Click"/>
                 
                 <Button x:Name="EnterBtn"
                     Width="170"

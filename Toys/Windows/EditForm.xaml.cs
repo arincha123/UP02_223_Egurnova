@@ -36,7 +36,7 @@ namespace Toys.Windows
             {
                 IsNew = false;
                 CurProd = prod;
-                
+
             }
             
             InitializeComponent();
@@ -74,6 +74,9 @@ namespace Toys.Windows
                 ProdUnit.Text = null;
                 ProdQuant.Text = null;
                 ProdDis.Text = null;
+                SaveBtn.Content = "Добавить товар";
+
+                
             }
             else
             {
@@ -89,6 +92,7 @@ namespace Toys.Windows
                 ProdUnit.Text = CurProd.UnitOFMeasure.ToString();
                 ProdQuant.Text = CurProd.QuantityInStock.ToString();
                 ProdDis.Text = CurProd.Discount.ToString();
+                SaveBtn.Content = "Сохранить";
             }
         }
 

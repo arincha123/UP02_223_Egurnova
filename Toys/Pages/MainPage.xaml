@@ -69,7 +69,9 @@
                 Width="120"
                 Height="35"
                 Content="Заказы"
-                VerticalAlignment="Center" Click="OrderBtn_Click">
+                VerticalAlignment="Center"
+                    Click="OrderBtn_Click"
+                    Visibility="Collapsed">
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Visibility" Value="Collapsed"/>
@@ -89,7 +91,7 @@
         </WrapPanel>
         
 
-        <TextBlock x:Name="Fio"
+        <!--<TextBlock x:Name="Fio"
                    Grid.Row="0"
                    HorizontalAlignment="Right"
                    Width="auto"
@@ -103,7 +105,7 @@
                     <Binding Source="{x:Static local:UserData.curUser}" Path="MiddleName"/>
                 </MultiBinding>
             </TextBlock.Text>
-        </TextBlock>
+        </TextBlock>-->
 
         
 

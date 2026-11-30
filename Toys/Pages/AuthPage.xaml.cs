@@ -29,5 +29,36 @@ namespace Toys.Pages
         {
             NavigationService.Navigate(new MainPage());
         }
+
+        private void LogInBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(Login.Text))
+            {
+                MessageBox.Show("Введите логин");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(Pass.Password))
+            {
+                MessageBox.Show("Введите пароль");
+                return;
+            }
+
+            var log = Login.Text;
+            var pas = Pass.Password;
+            
+
+            var pers = Core.context.User.FirstOrDefault(u => u.Login ==  log && u.Password == pas);
+
+            if (pers == null)
+            {
+                MessageBox.Show("Такого пользователя не существует", "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            else
+            {
+                UserData.curUser = pers;
+                NavigationService.Navigate(new MainPage());
+            }
+        }
     }
 }

@@ -8,6 +8,20 @@
         Icon="/images/icon.ico"
         Title="MainWindow" Height="450" Width="800" Closing="Window_Closing">
     <Grid>
-        <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" Source="\Pages\AuthPage.xaml" />
+        <Grid.RowDefinitions>
+            <RowDefinition Height="45"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="Fio"
+           Grid.Row="0"
+           HorizontalAlignment="Right"
+           Width="auto"
+           Margin="10"
+           Grid.ColumnSpan="3"
+           VerticalAlignment="Center"/>
+
+
+        <Frame x:Name="MainFrame" Grid.Row="1" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated" Source="\Pages\AuthPage.xaml" />
     </Grid>
 </Window>

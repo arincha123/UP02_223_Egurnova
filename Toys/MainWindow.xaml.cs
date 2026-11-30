@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using Toys.Pages;
 
 namespace Toys
 {
@@ -31,6 +32,22 @@ namespace Toys
             {
                 this.Title = page.Title;
             }
+            Fio.Text = "";
+
+            if (UserData.curUser != null)
+            {
+                Fio.Text = UserData.curUser.FirstName;
+            }
+
+
+            //if (MainFrame.Content is not AuthPage)
+            //{
+            //    Fio.Visibility = Visibility.Visible;
+            //}
+            //else
+            //{
+            //    Fio.Visibility = Visibility.Collapsed;
+            //}
         }
 
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
