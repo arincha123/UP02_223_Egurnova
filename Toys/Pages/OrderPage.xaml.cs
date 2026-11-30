@@ -32,6 +32,12 @@ namespace Toys.Pages
             orders = Core.context.Order.Where(o => o.isFrozen ==  false).ToList();
             OrdList.ItemsSource = orders;
 
+            if (UserData.curUser != null && UserData.curUser.RoleId == 1)
+            {
+                AddOrd.Visibility = Visibility.Visible;
+            }
+
+            RefreshList();
         }
 
         private void BackBtn_Click(object sender, RoutedEventArgs e)
@@ -45,8 +51,19 @@ namespace Toys.Pages
             Order ord = listBox.SelectedItem as Order;
             if (ord != null)
             {
-
+                NavigationService.Navigate(new EditOrderPage(ord));
             }
+        }
+
+        private void RefreshList()
+        {
+
+            OrdList.Items.Refresh();
+        }
+
+        private void AddOrd_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new EditOrderPage(null));
         }
     }
 }

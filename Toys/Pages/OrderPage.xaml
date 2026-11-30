@@ -65,5 +65,17 @@
             </ListBox.ItemsPanel>
             
         </ListBox>
+
+        <Button x:Name="AddOrd"
+        HorizontalAlignment="Right"
+        VerticalAlignment="Bottom"
+        Width="120"
+        Height="35"
+        Grid.Row="2"
+        Grid.ColumnSpan="2"
+        Content="Добавить товар"
+        Margin="10" 
+        Visibility="Collapsed" Click="AddOrd_Click"/>
+
     </Grid>
 </Page>
