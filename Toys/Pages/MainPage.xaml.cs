@@ -13,7 +13,6 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using Toys.Windows;
 
 namespace Toys.Pages
 {
@@ -65,6 +64,7 @@ namespace Toys.Pages
                 OrderBtn.Visibility = Visibility.Visible;
             }
 
+            RefreshList();
         }
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -136,9 +136,7 @@ namespace Toys.Pages
 
         private void AddProd_Click(object sender, RoutedEventArgs e)
         {
-            var win = new EditForm(null);
-            win.ShowDialog();
-            RefreshList();
+            NavigationService.Navigate(new EditProductPage(null));
 
         }
 
@@ -178,9 +176,7 @@ namespace Toys.Pages
 
                 if (editpr != null)
                 {
-                    var win = new EditForm(editpr);
-                    win.ShowDialog();
-                    RefreshList();
+                    NavigationService.Navigate(new EditProductPage(editpr));
 
                 }
             }

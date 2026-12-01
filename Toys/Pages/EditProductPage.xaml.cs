@@ -1,6 +1,7 @@
-﻿using System;
+﻿using Microsoft.Win32;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -11,21 +12,37 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace Toys.Windows
+namespace Toys.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для EditForm.xaml
+    /// Логика взаимодействия для EditProductPage.xaml
     /// </summary>
-    public partial class EditForm : Window
+    public partial class EditProductPage : Page
     {
-        public Products CurProd {  get; set; }
+        public Products CurProd { get; set; }
         private bool IsNew;
         private List<String> productCategories;
         private List<String> productSuppliers;
         private List<String> productManufs;
-        public EditForm(Products prod)
+
+        private string pathDirectory;
+
+        private string _coverPaht;
+        public string CoverPath
+        {
+            get => _coverPaht;
+            set
+            {
+                _coverPaht = value;
+                OnPropertyChanged(nameof(CoverPath));
+            }
+        }
+
+
+        public EditProductPage(Products prod)
         {
             if (prod == null)
             {
@@ -38,10 +55,10 @@ namespace Toys.Windows
                 CurProd = prod;
 
             }
-            
+
             InitializeComponent();
             DataContext = this;
-            
+
 
             LoadFormData();
             LoadProdData();
@@ -76,11 +93,11 @@ namespace Toys.Windows
                 ProdDis.Text = null;
                 SaveBtn.Content = "Добавить товар";
 
-                
+
             }
             else
             {
-                Path.Text = CurProd.PhotoPath ;
+                Path.Text = CurProd.PhotoPath;
                 ProdName.Text = CurProd.Name;
                 ProdCat.SelectedItem = ProdCat.Items.Cast<String>().FirstOrDefault(pc => CurProd.ProductCategory.Name == pc);
                 ProdDesc.Text = CurProd.Description;
@@ -98,36 +115,13 @@ namespace Toys.Windows
 
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
-            //Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog()
-            //{
-            //    Filter = "*.png;*.jpg"
-            //};  //pitipiwpiw wiwwiw
-            //if(dlg.ShowDialog() == true)
-            //{
-
-
-            //    MessageBox.Show("sdas");
-            //}
-
+           
             try
             {
                 CurProd.PhotoPath = Path.Text;
                 CurProd.Name = ProdName.Text;
                 CurProd.ProductCategoryId = Core.context.ProductCategory.FirstOrDefault(pc => pc.Name == ProdCat.SelectedItem.ToString()).Id;
                 CurProd.Description = ProdDesc.Text;
-                //Manufacturer man = Core.context.Manufacturer.FirstOrDefault(m => m.Name == ProdManuf.Text);
-                //if (man == null)
-                //{
-                //    Manufacturer manNew = new Manufacturer() { Name = ProdManuf.Text };
-                //    Core.context.Manufacturer.Add(manNew);
-                //    Core.context.SaveChanges();
-                //    CurProd.ManufacturerId = manNew.Id;
-                //}
-                //else
-                //{
-                //    CurProd.ManufacturerId = man.Id;
-                //}
-
                 CurProd.ManufacturerId = Core.context.Manufacturer.FirstOrDefault(pm => pm.Name == ProdManuf.SelectedItem.ToString()).Id;
                 CurProd.SupplierId = Core.context.Supplier.FirstOrDefault(pc => pc.Name == ProdSup.SelectedItem.ToString()).Id;
                 CurProd.Price = Decimal.Parse(ProdPrice.Text);
@@ -137,21 +131,13 @@ namespace Toys.Windows
                 Core.context.SaveChanges();
 
             }
-            catch ( Exception ex)
+            catch (Exception ex)
             {
                 MessageBox.Show("Слушай, произошло какое-то недоразумение и программа вызвала ошибку, короче введи данные нормальные");
             }
 
             MessageBox.Show("Все изменения сохранены", "Сохранение", MessageBoxButton.OK, MessageBoxImage.Information);
-            Close();
-        }
-
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
-        {
-            //if (MessageBox.Show("Вы уверены, что хотите закрыть форму?\n Все несохранённые изменения исчезнут", "Закрытие формы", MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.No)
-            //{
-            //    e.Cancel = true;
-            //}
+            NavigationService.GoBack();
         }
 
         private void DelBtn_Click(object sender, RoutedEventArgs e)
@@ -160,13 +146,32 @@ namespace Toys.Windows
             if (res == MessageBoxResult.Yes)
             {
                 CurProd.isFrozen = true;
-                    
+
             }
         }
 
         private void BackBtn_Click(object sender, RoutedEventArgs e)
         {
-          Close();  
+            NavigationService.GoBack();
+        }
+
+        private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
+        {
+            Console.WriteLine(prod.CoverPathImg);
+            var res = new OpenFileDialog();
+            res.Filter = "(*.png)|*.png|(*.jpg)|*.jpg";
+
+
+            if (res.ShowDialog() == true)
+            {
+                var filePath = res.FileName;
+                var fileInfo = new FileInfo(filePath);
+
+                CoverPath = filePath;
+
+                Product.CoverPath = Path.GetFileName(filePath);
+                OnPropertyChanged(nameof(prod));
+            }
         }
     }
 }

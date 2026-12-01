@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:Toys.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="EditOrderPage">
+      Title="Редактирование заказа">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>

@@ -36,7 +36,7 @@ namespace Toys
 
             if (UserData.curUser != null)
             {
-                Fio.Text = UserData.curUser.FirstName;
+                Fio.Text = UserData.curUser.FIO;
             }
 
 

@@ -13,14 +13,17 @@
         <EntityTypeShape EntityType="ToysDBModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
         <EntityTypeShape EntityType="ToysDBModel.Role" Width="1.5" PointX="5.75" PointY="3.125" IsExpanded="true" />
         <EntityTypeShape EntityType="ToysDBModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="ToysDBModel.User" Width="1.5" PointX="8" PointY="2.625" IsExpanded="true" />
         <AssociationConnector Association="ToysDBModel.FK_Products_Manufacturer" ManuallyRouted="false" />
         <AssociationConnector Association="ToysDBModel.FK_Order_OrderStatus" ManuallyRouted="false" />
         <AssociationConnector Association="ToysDBModel.FK_Order_PickupPoint1" ManuallyRouted="false" />
-        <AssociationConnector Association="ToysDBModel.FK_Order_User" ManuallyRouted="false" />
         <AssociationConnector Association="ToysDBModel.FK_Products_ProductCategory" ManuallyRouted="false" />
         <AssociationConnector Association="ToysDBModel.FK_Products_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="ToysDBModel.FK_User_Role" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="ToysDBModel.User" Width="1.5" PointX="8" PointY="2.75" />
+        <AssociationConnector Association="ToysDBModel.FK_Order_User" />
+        <AssociationConnector Association="ToysDBModel.FK_User_Role" />
+        <EntityTypeShape EntityType="ToysDBModel.ProductsInOrder" Width="1.5" PointX="12.5" PointY="3.375" />
+        <AssociationConnector Association="ToysDBModel.FK_ProductsInOrder_Order" />
+        <AssociationConnector Association="ToysDBModel.FK_ProductsInOrder_Products1" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
