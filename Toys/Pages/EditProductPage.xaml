@@ -31,7 +31,7 @@
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <Image x:Name="Cover" Source="{Binding CurProd.CoverPath}"
+        <Image x:Name="Cover" Source="{Binding CurProd.CoverPathImg}"
            Grid.Column="0"
            Grid.Row="1"
            Grid.RowSpan="7"

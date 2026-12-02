@@ -28,11 +28,10 @@ namespace Toys.Pages
         public MainPage()
         {
             InitializeComponent();
-            PageLoad();
-            
+            Loaded += Page_Loaded;
         }
 
-        private void PageLoad()
+        private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             products = Core.context.Products.Where(p => p.isFrozen == false).ToList();
             ProdList.ItemsSource = products;
@@ -66,9 +65,42 @@ namespace Toys.Pages
 
             RefreshList();
         }
+        //private void PageLoad()
+        //{
+        //    products = Core.context.Products.Where(p => p.isFrozen == false).ToList();
+        //    ProdList.ItemsSource = products;
+
+        //    suppliers = Core.context.Supplier.Select(x => x.Name).ToList();
+        //    suppliers.Insert(0, "Все поставщики");
+        //    FiltrBox.ItemsSource = suppliers;
+
+        //    sort = new List<String>()
+        //    {
+        //        "Без сортировки",
+        //        "По возрастанию",
+        //        "По убыванию",
+        //        "По цене"
+        //    };
+        //    SortBox.ItemsSource = sort;
+
+        //    FiltrBox.SelectedIndex = 0;
+        //    SortBox.SelectedIndex = 0;
+
+        //    if (UserData.curUser != null && (UserData.curUser.RoleId == 1 || UserData.curUser.RoleId == 2))
+        //    {
+        //        SearchPanel.Visibility = Visibility.Visible;
+        //    }
+
+        //    if (UserData.curUser != null && UserData.curUser.RoleId == 1)
+        //    {
+        //        AddProd.Visibility = Visibility.Visible;
+        //        OrderBtn.Visibility = Visibility.Visible;
+        //    }
+
+        //    RefreshList();
+        //}
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
-
             UserData.curUser = null;
             NavigationService.Navigate(new AuthPage());
         }
@@ -103,10 +135,8 @@ namespace Toys.Pages
                                                     ).ToList();
             }
 
-            //if (SortBox.SelectedItem is ComboBoxItem comboBoxItem && comboBoxItem.Content.ToString() != "Без сортировки")
             if (SortBox.SelectedItem is string SortType && SortType != "Без сортировки")
             {
-                //string SortrType = comboBoxItem.Content.ToString();
                 switch (SortType)
                 {
                     case "По возрастанию":
@@ -121,11 +151,8 @@ namespace Toys.Pages
 
                 }
             }
-
-            //if (FiltrBox.SelectedItem is ComboBoxItem comboBoxItem1 && comboBoxItem1.Content.ToString() != "Все поставщики")
             if (FiltrBox.SelectedItem is string FiltrType && FiltrType != "Все поставщики")
             {
-                //var FiltrType = comboBoxItem1.Content.ToString();
                 SearchedList = SearchedList.Where(s => s.Supplier.Name.ToLower() == FiltrType.ToLower()).ToList();
             }
 
@@ -142,24 +169,8 @@ namespace Toys.Pages
 
         private void RefreshList()
         {
-        //    products = Core.context.Products.ToList();
-        //    ProdList.ItemsSource = products;
-
             ProdList.Items.Refresh();
         }
-
-        
-        
-        //Изменение по нажатию, в ТЗ почитай ещё раз
-        //private void EditBtn_Click(object sender, RoutedEventArgs e)
-        //{
-        //    Button btn = sender as Button;
-        //    Products editpr = btn.DataContext as Products;
-
-            
-
-
-        //}
 
         private void OrderBtn_Click(object sender, RoutedEventArgs e)
         {
@@ -181,5 +192,6 @@ namespace Toys.Pages
                 }
             }
         }
+
     }
 }

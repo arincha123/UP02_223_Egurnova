@@ -4,25 +4,33 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
 
 namespace Toys
 {
     public partial class Products
     {
-        //public string CoverPath => PhotoPath == null ? "/images/picture.png" : $"/images/{PhotoPath}";
-
-        private string _coverPathImg = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", "picture.png");
-        public string CoverPathImg
+        public ImageSource CoverPathImg
         {
             get
             {
-                var covPath = PhotoPath == null ? _coverPathImg : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images", PhotoPath);
+                string imagesDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+                string targetPath = string.IsNullOrWhiteSpace(PhotoPath)
+                    ? Path.Combine(imagesDir, "picture.png")
+                    : Path.Combine(imagesDir, PhotoPath);
 
-                return File.Exists(covPath) ? covPath : _coverPathImg;
-            }
-            set
-            {
-                _coverPathImg = value;
+                if (!File.Exists(targetPath))
+                    targetPath = Path.Combine(imagesDir, "picture.png");
+
+                if (!File.Exists(targetPath)) return null;
+
+                var bmp = new BitmapImage();
+                bmp.BeginInit();
+                bmp.CacheOption = BitmapCacheOption.OnLoad; // Отпускаем файл
+                bmp.UriSource = new Uri(targetPath, UriKind.Absolute);
+                bmp.EndInit();
+                return bmp;
             }
         }
 

@@ -27,19 +27,7 @@ namespace Toys.Pages
         private List<String> productCategories;
         private List<String> productSuppliers;
         private List<String> productManufs;
-
-        private string pathDirectory;
-
-        private string _coverPaht;
-        public string CoverPath
-        {
-            get => _coverPaht;
-            set
-            {
-                _coverPaht = value;
-                OnPropertyChanged(nameof(CoverPath));
-            }
-        }
+        private string _selectedImagePath = null;
 
 
         public EditProductPage(Products prod)
@@ -113,12 +101,64 @@ namespace Toys.Pages
             }
         }
 
+        private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var dialog = new Microsoft.Win32.OpenFileDialog();
+            dialog.Filter = "Картинки (*.png;*.jpg)|*.png;*.jpg";
+
+            if (dialog.ShowDialog() == true)
+            {
+                _selectedImagePath = dialog.FileName;
+                Path.Text = System.IO.Path.GetFileName(_selectedImagePath);
+            }
+        }
+
+        private void SaveImg()
+        {
+            string targetDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");
+            if (!System.IO.Directory.Exists(targetDir))
+                System.IO.Directory.CreateDirectory(targetDir);
+
+            if (!string.IsNullOrWhiteSpace(CurProd.PhotoPath) && CurProd.PhotoPath != "picture.png")
+            {
+                string oldPath = System.IO.Path.Combine(targetDir, CurProd.PhotoPath);
+                if (System.IO.File.Exists(oldPath))
+                {
+                    try
+                    {
+                        System.IO.File.Delete(oldPath);
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
+            }
+
+            string fileName = System.IO.Path.GetFileName(_selectedImagePath);
+            string destPath = System.IO.Path.Combine(targetDir, fileName);
+
+            System.IO.File.Copy(_selectedImagePath, destPath, true);
+
+            CurProd.PhotoPath = fileName;
+        }
+
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
-           
             try
             {
-                CurProd.PhotoPath = Path.Text;
+                if (_selectedImagePath != null)
+                {
+                    var bmp = new System.Windows.Media.Imaging.BitmapImage(new Uri(_selectedImagePath));
+                    if (bmp.PixelWidth > 300 || bmp.PixelHeight > 200)
+                    {
+                        MessageHelper.ShowWarning("Размер фото не должен превышать 300x200 пикселей!");
+                        return;
+                    }
+
+                    SaveImg();
+                }
+
+
                 CurProd.Name = ProdName.Text;
                 CurProd.ProductCategoryId = Core.context.ProductCategory.FirstOrDefault(pc => pc.Name == ProdCat.SelectedItem.ToString()).Id;
                 CurProd.Description = ProdDesc.Text;
@@ -128,16 +168,23 @@ namespace Toys.Pages
                 CurProd.UnitOFMeasure = ProdUnit.Text;
                 CurProd.QuantityInStock = int.Parse(ProdQuant.Text);
                 CurProd.Discount = int.Parse(ProdDis.Text);
+
+                if (IsNew)
+                {
+                    Core.context.Products.Add(CurProd);
+                }
+
                 Core.context.SaveChanges();
+                MessageHelper.ShowInfo("Все изменения сохранены");
+                NavigationService.Navigate(new MainPage());
 
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Слушай, произошло какое-то недоразумение и программа вызвала ошибку, короче введи данные нормальные");
+                MessageHelper.ShowError(ex.Message);
             }
 
-            MessageBox.Show("Все изменения сохранены", "Сохранение", MessageBoxButton.OK, MessageBoxImage.Information);
-            NavigationService.GoBack();
+            
         }
 
         private void DelBtn_Click(object sender, RoutedEventArgs e)
@@ -146,32 +193,15 @@ namespace Toys.Pages
             if (res == MessageBoxResult.Yes)
             {
                 CurProd.isFrozen = true;
-
+                Core.context.SaveChanges();
+                NavigationService.Navigate(new MainPage());
             }
         }
 
         private void BackBtn_Click(object sender, RoutedEventArgs e)
         {
-            NavigationService.GoBack();
+            NavigationService.Navigate(new MainPage());
         }
 
-        private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
-        {
-            Console.WriteLine(prod.CoverPathImg);
-            var res = new OpenFileDialog();
-            res.Filter = "(*.png)|*.png|(*.jpg)|*.jpg";
-
-
-            if (res.ShowDialog() == true)
-            {
-                var filePath = res.FileName;
-                var fileInfo = new FileInfo(filePath);
-
-                CoverPath = filePath;
-
-                Product.CoverPath = Path.GetFileName(filePath);
-                OnPropertyChanged(nameof(prod));
-            }
-        }
     }
 }

@@ -84,19 +84,19 @@ namespace Toys.Pages
         {
             if (OrderDate.SelectedDate == null)
             {
-                MessageBox.Show("Пожалуйста, выберите дату заказа.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageHelper.ShowWarning("Пожалуйста, выберите дату заказа");
                 return;
             }
 
             if (DeliveryDate.SelectedDate == null)
             {
-                MessageBox.Show("Пожалуйста, выберите дату выдачи.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                MessageHelper.ShowWarning("Пожалуйста, выберите дату выдачи");
                 return;
             }
 
             if (DeliveryDate.SelectedDate < OrderDate.SelectedDate)
-{
-                MessageBox.Show("Дата выдачи не может быть раньше даты заказа.", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+            {
+                MessageHelper.ShowWarning("Дата выдачи не может быть раньше даты заказа");
                 return;
             }
             try
@@ -125,12 +125,12 @@ namespace Toys.Pages
 
                 Core.context.SaveChanges();
 
-                MessageBox.Show("Все изменения сохранены", "Сохранение", MessageBoxButton.OK, MessageBoxImage.Information);
-                NavigationService.GoBack();
+                MessageHelper.ShowInfo("Все изменения сохранены");
+                NavigationService.Navigate(new OrderPage());
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Слушай, произошло какое-то недоразумение и программа вызвала ошибку, короче введи данные нормальные");
+                MessageHelper.ShowError(ex.Message);
             }
         }
 
@@ -141,7 +141,7 @@ namespace Toys.Pages
             {
                 curOrder.isFrozen = true;
                 Core.context.SaveChanges();
-                NavigationService.GoBack();
+                NavigationService.Navigate(new OrderPage());
 
             }
         }

@@ -24,7 +24,8 @@ namespace Toys.Pages
         public OrderPage()
         {
             InitializeComponent();
-            PageLoad();
+            Loaded += (s, e) => PageLoad();
+
         }
 
         public void PageLoad()

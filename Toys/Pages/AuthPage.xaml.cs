@@ -34,13 +34,13 @@ namespace Toys.Pages
         {
             if (string.IsNullOrWhiteSpace(Login.Text))
             {
-                MessageBox.Show("Введите логин");
+                MessageHelper.ShowWarning("Введите логин");
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(Pass.Password))
             {
-                MessageBox.Show("Введите пароль");
+                MessageHelper.ShowWarning("Введите пароль");
                 return;
             }
 
@@ -52,7 +52,7 @@ namespace Toys.Pages
 
             if (pers == null)
             {
-                MessageBox.Show("Такого пользователя не существует", "Ошибка авторизации", MessageBoxButton.OK, MessageBoxImage.Information);
+                MessageHelper.ShowError("Такого пользователя не существует");
             }
             else
             {

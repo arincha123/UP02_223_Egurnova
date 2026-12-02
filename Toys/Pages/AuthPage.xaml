@@ -64,7 +64,7 @@
                     Width="170"
                     Height="25"
                     Margin="10"
-                    Content="Перейти к товарам" Click="btnEnter_Click"/>
+                    Content="Войти как гость" Click="btnEnter_Click"/>
             </WrapPanel>
         </StackPanel>
     </Grid>
