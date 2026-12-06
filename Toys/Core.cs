@@ -8,6 +8,6 @@ namespace Toys
 {
     public class Core
     {
-        static public ToysDBEntities context = new ToysDBEntities();
+        static public BicycleDBEntities context = new BicycleDBEntities();
     }
 }

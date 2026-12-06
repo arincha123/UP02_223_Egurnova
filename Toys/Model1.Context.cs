@@ -13,10 +13,10 @@ namespace Toys
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
     
-    public partial class ToysDBEntities : DbContext
+    public partial class BicycleDBEntities : DbContext
     {
-        public ToysDBEntities()
-            : base("name=ToysDBEntities")
+        public BicycleDBEntities()
+            : base("name=BicycleDBEntities")
         {
         }
     
@@ -31,9 +31,9 @@ namespace Toys
         public virtual DbSet<PickupPoint> PickupPoint { get; set; }
         public virtual DbSet<ProductCategory> ProductCategory { get; set; }
         public virtual DbSet<Products> Products { get; set; }
+        public virtual DbSet<ProductsInOrder> ProductsInOrder { get; set; }
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
         public virtual DbSet<User> User { get; set; }
-        public virtual DbSet<ProductsInOrder> ProductsInOrder { get; set; }
     }
 }

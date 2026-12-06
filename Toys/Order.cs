@@ -20,15 +20,14 @@ namespace Toys
             this.ProductsInOrder = new HashSet<ProductsInOrder>();
         }
     
-        public string Article { get; set; }
         public int Id { get; set; }
+        public string Article { get; set; }
         public System.DateTime OrderDate { get; set; }
         public System.DateTime DeliveryDate { get; set; }
         public int PickupPointId { get; set; }
         public int UserId { get; set; }
         public int CodeToReceive { get; set; }
         public int OrderStatusId { get; set; }
-        public bool isFrozen { get; set; }
     
         public virtual OrderStatus OrderStatus { get; set; }
         public virtual PickupPoint PickupPoint { get; set; }
