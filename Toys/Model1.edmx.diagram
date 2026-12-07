@@ -4,26 +4,26 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="9ec1b5d4e64c4f8190f95dd32c879fab" Name="Diagram1">
-        <EntityTypeShape EntityType="StroiMatDBModel.Manufacturer" Width="1.5" PointX="0.75" PointY="3.625" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.Order" Width="1.5" PointX="3" PointY="11.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.OrderStatus" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.PickupPoint" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.ProductCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.ProductsInOrder" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.Role" Width="1.5" PointX="1.5" PointY="17.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="StroiMatDBModel.User" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
-        <AssociationConnector Association="StroiMatDBModel.FK_Products_Manufacturer" ManuallyRouted="false" />
+      <Diagram DiagramId="1a3188dcd9ed48369605ec138d13deb2" Name="Diagram1">
+        <EntityTypeShape EntityType="StroiMatDBModel.Manufacturer" Width="1.5" PointX="0.75" PointY="3.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.Order" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.OrderStatus" Width="1.5" PointX="0.75" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.PickupPoint" Width="1.5" PointX="0.75" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.ProductCategory" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.ProductsInOrder" Width="1.5" PointX="5.25" PointY="3.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.Role" Width="1.5" PointX="1.5" PointY="18.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.Supplier" Width="1.5" PointX="0.75" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="StroiMatDBModel.User" Width="1.5" PointX="0.75" PointY="14.625" IsExpanded="true" />
         <AssociationConnector Association="StroiMatDBModel.FK_Order_OrderStatus" ManuallyRouted="false" />
         <AssociationConnector Association="StroiMatDBModel.FK_Order_PickupPoint" ManuallyRouted="false" />
         <AssociationConnector Association="StroiMatDBModel.FK_Order_User" ManuallyRouted="false" />
         <AssociationConnector Association="StroiMatDBModel.FK_ProductsInOrder_Order" ManuallyRouted="false" />
-        <AssociationConnector Association="StroiMatDBModel.FK_Products_ProductCategory" ManuallyRouted="false" />
-        <AssociationConnector Association="StroiMatDBModel.FK_Products_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="StroiMatDBModel.FK_ProductsInOrder_Products" ManuallyRouted="false" />
         <AssociationConnector Association="StroiMatDBModel.FK_User_Role" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="StroiMatDBModel.Products" Width="1.5" PointX="3" PointY="2.625" />
+        <AssociationConnector Association="StroiMatDBModel.FK_Products_Manufacturer" />
+        <AssociationConnector Association="StroiMatDBModel.FK_Products_ProductCategory" />
+        <AssociationConnector Association="StroiMatDBModel.FK_Products_Supplier" />
+        <AssociationConnector Association="StroiMatDBModel.FK_ProductsInOrder_Products" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

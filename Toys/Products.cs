@@ -23,7 +23,7 @@ namespace Toys
         public int Id { get; set; }
         public string Article { get; set; }
         public string Name { get; set; }
-        public string UnitOfMeasure { get; set; }
+        public string UnitOFMeasure { get; set; }
         public decimal Price { get; set; }
         public int SupplierId { get; set; }
         public int ManufacturerId { get; set; }

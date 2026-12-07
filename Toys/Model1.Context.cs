@@ -30,10 +30,10 @@ namespace Toys
         public virtual DbSet<OrderStatus> OrderStatus { get; set; }
         public virtual DbSet<PickupPoint> PickupPoint { get; set; }
         public virtual DbSet<ProductCategory> ProductCategory { get; set; }
-        public virtual DbSet<Products> Products { get; set; }
         public virtual DbSet<ProductsInOrder> ProductsInOrder { get; set; }
         public virtual DbSet<Role> Role { get; set; }
         public virtual DbSet<Supplier> Supplier { get; set; }
         public virtual DbSet<User> User { get; set; }
+        public virtual DbSet<Products> Products { get; set; }
     }
 }

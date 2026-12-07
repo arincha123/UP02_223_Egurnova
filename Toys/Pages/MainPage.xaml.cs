@@ -150,7 +150,7 @@ namespace Toys.Pages
                         SearchedList = SearchedList.OrderBy(l => l.Price).ToList();
                         break;
                     case "По действующей скидке":
-                        SearchedList = SearchedList.OrderBy(l => l.Discount).ToList();
+                        SearchedList = SearchedList.OrderByDescending(l => l.Discount).ToList();
                         break;
 
                 }
