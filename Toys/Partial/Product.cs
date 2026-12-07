@@ -34,7 +34,7 @@ namespace Toys
             }
         }
 
-        public bool DiscountMore17 => Discount > 17;
+        public bool DiscountMore15 => Discount > 15;
         public bool DiscountIsExist => Discount > 0;
         public decimal ReducePrice => DiscountIsExist? Price - ((Price*Discount)/100) : Price;
         public bool ProdOutOfStock => QuantityInStock == 0;

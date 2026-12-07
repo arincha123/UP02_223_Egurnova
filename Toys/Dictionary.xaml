@@ -8,12 +8,12 @@
 
     <Style TargetType="ListBoxItem">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding DiscountMore17}"  Value="True">
-                <Setter Property="Background" Value="#FFDEAD"/>
+            <DataTrigger Binding="{Binding DiscountMore15}"  Value="True">
+                <Setter Property="Background" Value="#483D8B"/>
             </DataTrigger>
 
             <DataTrigger Binding="{Binding ProdOutOfStock}" Value="True">
-                <Setter Property="Background" Value="#FF33A6D6"/>
+                <Setter Property="Background" Value="Gray"/>
             </DataTrigger>
 
         </Style.Triggers>
@@ -42,7 +42,7 @@
 
 
     <Style TargetType="Button">
-        <Setter Property="Background" Value="#DEB887"/>
+        <Setter Property="Background" Value="#4B0082"/>
     </Style>
 
 

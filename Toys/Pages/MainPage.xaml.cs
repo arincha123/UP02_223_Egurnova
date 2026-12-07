@@ -22,8 +22,8 @@ namespace Toys.Pages
     public partial class MainPage : Page
     {
         public List<Products> products;
-        public List<String> suppliers;
         public List<String> sort;
+        public List<String> filt;
         public List<Products> SearchedList;
         public MainPage()
         {
@@ -36,18 +36,25 @@ namespace Toys.Pages
             products = Core.context.Products.Where(p => p.isFrozen == false).ToList();
             ProdList.ItemsSource = products;
 
-            suppliers = Core.context.Supplier.Select(x => x.Name).ToList();
-            suppliers.Insert(0, "Все поставщики");
-            FiltrBox.ItemsSource = suppliers;
-
             sort = new List<String>()
             {
                 "Без сортировки",
                 "По возрастанию",
                 "По убыванию",
-                "По цене"
+                "По цене",
+                "По действующей скидке"
             };
             SortBox.ItemsSource = sort;
+
+            filt = new List<string>()
+            {
+                "Все диапазоны",
+                "0-11,99%",
+                "12-18,99%",
+                ">19%"
+            };
+
+            FiltrBox.ItemsSource = filt;
 
             FiltrBox.SelectedIndex = 0;
             SortBox.SelectedIndex = 0;
@@ -148,12 +155,28 @@ namespace Toys.Pages
                     case "По цене":
                         SearchedList = SearchedList.OrderBy(l => l.Price).ToList();
                         break;
+                    case "По действующей скидке":
+                        SearchedList = SearchedList.OrderBy(l => l.Discount).ToList();
+                        break;
 
                 }
             }
-            if (FiltrBox.SelectedItem is string FiltrType && FiltrType != "Все поставщики")
+            if (FiltrBox.SelectedItem is string FiltrType && FiltrType != "Все диапазоны")
             {
-                SearchedList = SearchedList.Where(s => s.Supplier.Name.ToLower() == FiltrType.ToLower()).ToList();
+                //SearchedList = SearchedList.Where(s => s.Supplier.Name.ToLower() == FiltrType.ToLower()).ToList();
+                switch (FiltrType)
+                {
+                    case "0-11,99%":
+                        SearchedList = SearchedList.Where(f => f.Discount > 0 && f.Discount<11.99).ToList();
+                        break;
+                    case "12-18,99%":
+                        SearchedList = SearchedList.Where(f => f.Discount > 12 && f.Discount < 18.99).ToList();
+                        break;
+                    case ">19%":
+                        SearchedList = SearchedList.Where(f => f.Discount > 19).ToList();
+                        break;
+
+                }
             }
 
 
