@@ -141,11 +141,80 @@ namespace Toys.Pages
 
             CurProd.PhotoPath = fileName;
         }
+        private bool ValidateFields()
+        {
+            if (string.IsNullOrWhiteSpace(ProdName.Text))
+            {
+                MessageHelper.ShowWarning("Введите наименование товара.");
+                ProdName.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(ProdDesc.Text))
+            {
+                MessageHelper.ShowWarning("Введите описание товара.");
+                ProdDesc.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(ProdUnit.Text))
+            {
+                MessageHelper.ShowWarning("Введите единицу измерения.");
+                ProdUnit.Focus();
+                return false;
+            }
+
+            if (ProdCat.SelectedItem == null)
+            {
+                MessageHelper.ShowWarning("Выберите категорию товара.");
+                return false;
+            }
+
+            if (ProdManuf.SelectedItem == null)
+            {
+                MessageHelper.ShowWarning("Выберите производителя.");
+                return false;
+            }
+
+            if (ProdSup.SelectedItem == null)
+            {
+                MessageHelper.ShowWarning("Выберите поставщика.");
+                return false;
+            }
+
+            if (!decimal.TryParse(ProdPrice.Text, out decimal price) || price < 0)
+            {
+                MessageHelper.ShowWarning("Введите корректную цену (не может быть отрицательной).");
+                ProdPrice.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(ProdQuant.Text, out int quantity) || quantity < 0)
+            {
+                MessageHelper.ShowWarning("Введите корректное количество на складе (не может быть отрицательным).");
+                ProdQuant.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(ProdDis.Text, out int discount) || discount < 0)
+            {
+                MessageHelper.ShowWarning("Введите корректную скидку (не может быть отрицательной).");
+                ProdDis.Focus();
+                return false;
+            }
+
+            return true;
+        }
 
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                if (!ValidateFields())
+                {
+                    return;
+                }
+
                 if (_selectedImagePath != null)
                 {
                     var bmp = new System.Windows.Media.Imaging.BitmapImage(new Uri(_selectedImagePath));
