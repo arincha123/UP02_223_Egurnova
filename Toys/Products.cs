@@ -24,7 +24,7 @@ namespace Toys
         public string Article { get; set; }
         public string Name { get; set; }
         public string UnitOfMeasure { get; set; }
-        public int Price { get; set; }
+        public decimal Price { get; set; }
         public int SupplierId { get; set; }
         public int ManufacturerId { get; set; }
         public int ProductCategoryId { get; set; }
@@ -32,6 +32,7 @@ namespace Toys
         public int QuantityInStock { get; set; }
         public string Description { get; set; }
         public string PhotoPath { get; set; }
+        public bool isFrozen { get; set; }
     
         public virtual Manufacturer Manufacturer { get; set; }
         public virtual ProductCategory ProductCategory { get; set; }

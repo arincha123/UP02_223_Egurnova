@@ -27,14 +27,14 @@ namespace Toys
 
                 var bmp = new BitmapImage();
                 bmp.BeginInit();
-                bmp.CacheOption = BitmapCacheOption.OnLoad; // Отпускаем файл
+                bmp.CacheOption = BitmapCacheOption.OnLoad;
                 bmp.UriSource = new Uri(targetPath, UriKind.Absolute);
                 bmp.EndInit();
                 return bmp;
             }
         }
 
-        public bool DiscountMore17 => Discount > 17;
+        public bool DiscountMore12 => Discount > 12;
         public bool DiscountIsExist => Discount > 0;
         public decimal ReducePrice => DiscountIsExist? Price - ((Price*Discount)/100) : Price;
         public bool ProdOutOfStock => QuantityInStock == 0;

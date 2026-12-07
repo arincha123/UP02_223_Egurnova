@@ -22,7 +22,7 @@ namespace Toys.Pages
     public partial class MainPage : Page
     {
         public List<Products> products;
-        public List<String> suppliers;
+        public List<String> manufact;
         public List<String> sort;
         public List<Products> SearchedList;
         public MainPage()
@@ -36,16 +36,17 @@ namespace Toys.Pages
             products = Core.context.Products.Where(p => p.isFrozen == false).ToList();
             ProdList.ItemsSource = products;
 
-            suppliers = Core.context.Supplier.Select(x => x.Name).ToList();
-            suppliers.Insert(0, "Все поставщики");
-            FiltrBox.ItemsSource = suppliers;
+            manufact = Core.context.Manufacturer.Select(x => x.Name).ToList();
+            manufact.Insert(0, "Все производители");
+            FiltrBox.ItemsSource = manufact;
 
             sort = new List<String>()
             {
                 "Без сортировки",
                 "По возрастанию",
                 "По убыванию",
-                "По цене"
+                "По цене",
+                "По действующей скидке"
             };
             SortBox.ItemsSource = sort;
 
@@ -148,12 +149,15 @@ namespace Toys.Pages
                     case "По цене":
                         SearchedList = SearchedList.OrderBy(l => l.Price).ToList();
                         break;
+                    case "По действующей скидке":
+                        SearchedList = SearchedList.OrderBy(l => l.Discount).ToList();
+                        break;
 
                 }
             }
-            if (FiltrBox.SelectedItem is string FiltrType && FiltrType != "Все поставщики")
+            if (FiltrBox.SelectedItem is string FiltrType && FiltrType != "Все производители")
             {
-                SearchedList = SearchedList.Where(s => s.Supplier.Name.ToLower() == FiltrType.ToLower()).ToList();
+                SearchedList = SearchedList.Where(s => s.Manufacturer.Name.ToLower() == FiltrType.ToLower()).ToList();
             }
 
 

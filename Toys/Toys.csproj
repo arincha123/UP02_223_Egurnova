@@ -200,13 +200,26 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="docs\" />
-    <Folder Include="images\" />
   </ItemGroup>
   <ItemGroup>
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="db\SMscript.sql" />
+    <Resource Include="images\2G3280.jpg" />
+    <Resource Include="images\3L7RCZ.jpg" />
+    <Resource Include="images\3XBOTN.jpeg" />
+    <Resource Include="images\BPV4MM.jpg" />
+    <Resource Include="images\F895RB.jpg" />
+    <Resource Include="images\icon.ico" />
+    <Resource Include="images\icon.jpg" />
+    <Resource Include="images\icon.png" />
+    <Resource Include="images\JVL42J.jpg" />
+    <Resource Include="images\MIO8YV.jpg" />
+    <Resource Include="images\picture.png" />
+    <Resource Include="images\PMEZMH.jpg" />
+    <Resource Include="images\S72AM3.jpg" />
+    <Resource Include="images\UER2QD.jpg" />
     <Content Include="Model1.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>Model1.edmx</DependentUpon>

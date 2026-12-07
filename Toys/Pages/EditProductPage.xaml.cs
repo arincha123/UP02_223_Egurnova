@@ -94,7 +94,7 @@ namespace Toys.Pages
 
                 ProdSup.SelectedItem = ProdSup.Items.Cast<String>().FirstOrDefault(pc => pc == CurProd.Supplier.Name);
                 ProdPrice.Text = CurProd.Price.ToString();
-                ProdUnit.Text = CurProd.UnitOFMeasure.ToString();
+                ProdUnit.Text = CurProd.UnitOfMeasure.ToString();
                 ProdQuant.Text = CurProd.QuantityInStock.ToString();
                 ProdDis.Text = CurProd.Discount.ToString();
                 SaveBtn.Content = "Сохранить";
@@ -165,7 +165,7 @@ namespace Toys.Pages
                 CurProd.ManufacturerId = Core.context.Manufacturer.FirstOrDefault(pm => pm.Name == ProdManuf.SelectedItem.ToString()).Id;
                 CurProd.SupplierId = Core.context.Supplier.FirstOrDefault(pc => pc.Name == ProdSup.SelectedItem.ToString()).Id;
                 CurProd.Price = Decimal.Parse(ProdPrice.Text);
-                CurProd.UnitOFMeasure = ProdUnit.Text;
+                CurProd.UnitOfMeasure = ProdUnit.Text;
                 CurProd.QuantityInStock = int.Parse(ProdQuant.Text);
                 CurProd.Discount = int.Parse(ProdDis.Text);
 

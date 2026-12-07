@@ -2,14 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
     <Style TargetType="TextBlock">
         <Setter Property="FontSize" Value="14"/>
-        <Setter Property="FontFamily" Value="Arial"/>
+        <Setter Property="FontFamily" Value="Calibri"/>
         <Setter Property="TextWrapping" Value="Wrap"/>
     </Style>
 
     <Style TargetType="ListBoxItem">
         <Style.Triggers>
-            <DataTrigger Binding="{Binding DiscountMore17}"  Value="True">
-                <Setter Property="Background" Value="#FFDEAD"/>
+            <DataTrigger Binding="{Binding DiscountMore12}"  Value="True">
+                <Setter Property="Background" Value="#F4A460"/>
             </DataTrigger>
 
             <DataTrigger Binding="{Binding ProdOutOfStock}" Value="True">
@@ -42,7 +42,7 @@
 
 
     <Style TargetType="Button">
-        <Setter Property="Background" Value="#DEB887"/>
+        <Setter Property="Background" Value="#B8860B"/>
     </Style>
 
 

@@ -17,13 +17,14 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="int" Nullable="false" />
-          <Property Name="Article" Type="nvarchar" MaxLength="50" />
+          <Property Name="Article" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="OrderDate" Type="datetime" Nullable="false" />
           <Property Name="DeliveryDate" Type="datetime" Nullable="false" />
           <Property Name="PickupPointId" Type="int" Nullable="false" />
           <Property Name="UserId" Type="int" Nullable="false" />
           <Property Name="CodeToReceive" Type="int" Nullable="false" />
           <Property Name="OrderStatusId" Type="int" Nullable="false" />
+          <Property Name="isFrozen" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="OrderStatus">
           <Key>
@@ -54,7 +55,7 @@
           <Property Name="Article" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="Name" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="UnitOfMeasure" Type="nvarchar" MaxLength="255" Nullable="false" />
-          <Property Name="Price" Type="int" Nullable="false" />
+          <Property Name="Price" Type="money" Nullable="false" />
           <Property Name="SupplierId" Type="int" Nullable="false" />
           <Property Name="ManufacturerId" Type="int" Nullable="false" />
           <Property Name="ProductCategoryId" Type="int" Nullable="false" />
@@ -62,6 +63,7 @@
           <Property Name="QuantityInStock" Type="int" Nullable="false" />
           <Property Name="Description" Type="nvarchar" MaxLength="255" Nullable="false" />
           <Property Name="PhotoPath" Type="nvarchar" MaxLength="255" />
+          <Property Name="isFrozen" Type="bit" Nullable="false" />
         </EntityType>
         <EntityType Name="ProductsInOrder">
           <Key>
@@ -269,9 +271,7 @@
             <PropertyRef Name="Id" />
           </Key>
           <Property Name="Id" Type="Int32" Nullable="false" />
-          <Property Name="Article" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="OrderData" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="DeliveryData" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Article" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="PickupPointId" Type="Int32" Nullable="false" />
           <Property Name="UserId" Type="Int32" Nullable="false" />
           <Property Name="CodeToReceive" Type="Int32" Nullable="false" />
@@ -282,6 +282,7 @@
           <NavigationProperty Name="ProductsInOrder" Relationship="Self.FK_ProductsInOrder_Order" FromRole="Order" ToRole="ProductsInOrder" />
           <Property Name="OrderDate" Type="DateTime" Nullable="false" Precision="3" />
           <Property Name="DeliveryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="isFrozen" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="OrderStatus">
           <Key>
@@ -327,6 +328,7 @@
           <NavigationProperty Name="ProductCategory" Relationship="Self.FK_Products_ProductCategory" FromRole="Products" ToRole="ProductCategory" />
           <NavigationProperty Name="Supplier" Relationship="Self.FK_Products_Supplier" FromRole="Products" ToRole="Supplier" />
           <NavigationProperty Name="ProductsInOrder" Relationship="Self.FK_ProductsInOrder_Products" FromRole="Products" ToRole="ProductsInOrder" />
+          <Property Name="isFrozen" Type="Boolean" Nullable="false" />
         </EntityType>
         <EntityType Name="ProductsInOrder">
           <Key>
@@ -542,6 +544,7 @@
               <MappingFragment StoreEntitySet="Order">
                 <ScalarProperty Name="DeliveryDate" ColumnName="DeliveryDate" />
                 <ScalarProperty Name="OrderDate" ColumnName="OrderDate" />
+                <ScalarProperty Name="isFrozen" ColumnName="isFrozen" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Article" ColumnName="Article" />
                 <ScalarProperty Name="PickupPointId" ColumnName="PickupPointId" />
@@ -578,6 +581,7 @@
           <EntitySetMapping Name="Products">
             <EntityTypeMapping TypeName="StroiMatDBModel.Products">
               <MappingFragment StoreEntitySet="Products">
+                <ScalarProperty Name="isFrozen" ColumnName="isFrozen" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="Article" ColumnName="Article" />
                 <ScalarProperty Name="Name" ColumnName="Name" />

@@ -75,7 +75,7 @@
                 <Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Visibility" Value="Collapsed"/>
-                        <Setter Property="Background" Value="#DEB887"/>
+                        <Setter Property="Background" Value="#B8860B"/>
                         <Style.Triggers>
                             <DataTrigger Binding="{Binding Source={x:Static local:UserData.curUser}, Path=RoleId}" Value="1">
                                 <Setter Property="Visibility" Value="Visible"/>
