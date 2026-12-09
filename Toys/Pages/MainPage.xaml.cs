@@ -72,40 +72,7 @@ namespace Toys.Pages
 
             RefreshList();
         }
-        //private void PageLoad()
-        //{
-        //    products = Core.context.Products.Where(p => p.isFrozen == false).ToList();
-        //    ProdList.ItemsSource = products;
-
-        //    suppliers = Core.context.Supplier.Select(x => x.Name).ToList();
-        //    suppliers.Insert(0, "Все поставщики");
-        //    FiltrBox.ItemsSource = suppliers;
-
-        //    sort = new List<String>()
-        //    {
-        //        "Без сортировки",
-        //        "По возрастанию",
-        //        "По убыванию",
-        //        "По цене"
-        //    };
-        //    SortBox.ItemsSource = sort;
-
-        //    FiltrBox.SelectedIndex = 0;
-        //    SortBox.SelectedIndex = 0;
-
-        //    if (UserData.curUser != null && (UserData.curUser.RoleId == 1 || UserData.curUser.RoleId == 2))
-        //    {
-        //        SearchPanel.Visibility = Visibility.Visible;
-        //    }
-
-        //    if (UserData.curUser != null && UserData.curUser.RoleId == 1)
-        //    {
-        //        AddProd.Visibility = Visibility.Visible;
-        //        OrderBtn.Visibility = Visibility.Visible;
-        //    }
-
-        //    RefreshList();
-        //}
+        
         private void ExitBtn_Click(object sender, RoutedEventArgs e)
         {
             UserData.curUser = null;
@@ -126,7 +93,9 @@ namespace Toys.Pages
         {
             GlobalSearch();
         }
-
+        /// <summary>
+        /// Обновляет отображение списка товаров (ProdList), применяя поиск по тексту, фильтр по поставщику и выбранную сортировку.
+        /// </summary>
         public void GlobalSearch()
         {
             var SearchedText = SearchBox.Text;
@@ -163,7 +132,6 @@ namespace Toys.Pages
             }
             if (FiltrBox.SelectedItem is string FiltrType && FiltrType != "Все диапазоны")
             {
-                //SearchedList = SearchedList.Where(s => s.Supplier.Name.ToLower() == FiltrType.ToLower()).ToList();
                 switch (FiltrType)
                 {
                     case "0-11,99%":

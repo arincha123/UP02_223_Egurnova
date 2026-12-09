@@ -29,7 +29,11 @@ namespace Toys.Pages
         {
             NavigationService.Navigate(new MainPage());
         }
-
+        /// <summary>
+        ///Ищем пользователя в БД по логину и паролю.Если не нашли — выводим ошибку.
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
         private void LogInBtn_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrWhiteSpace(Login.Text))
