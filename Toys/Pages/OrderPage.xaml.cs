@@ -56,6 +56,9 @@ namespace Toys.Pages
             }
         }
 
+        /// <summary>
+        /// Обновляет список заказов.
+        /// </summary>
         private void RefreshList()
         {
 

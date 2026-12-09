@@ -48,9 +48,7 @@ namespace Toys.Pages
             DataContext = this;
             Loaded += (s, e) => Page_Loaded(s, e);
 
-            LoadFormData();
-            LoadProdData();
-           
+            LoadFormData();          
 
         }
         private void Page_Loaded(object sender, RoutedEventArgs e)
@@ -104,10 +102,6 @@ namespace Toys.Pages
             ProdSup.ItemsSource = productSuppliers;
         }
 
-        private void LoadProdData()
-        {
-        }
-
         private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
         {
             var dialog = new Microsoft.Win32.OpenFileDialog();
@@ -120,6 +114,9 @@ namespace Toys.Pages
             }
         }
 
+        /// <summary>
+        /// Сохраняет новую картинку в папке всех обложек товаров и удаляет старую (ту, которая была у товара ранее).
+        /// </summary>
         private void SaveImg()
         {
             string targetDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");

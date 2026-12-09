@@ -121,6 +121,9 @@ namespace Toys.Pages
             GlobalSearch();
         }
 
+        /// <summary>
+        /// Обновляет отображение списка товаров (ProdList), применяя поиск по тексту, фильтр по поставщику и выбранную сортировку.
+        /// </summary>
         public void GlobalSearch()
         {
             var SearchedText = SearchBox.Text;
