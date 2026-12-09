@@ -114,6 +114,9 @@ namespace Toys.Pages
             }
         }
 
+        /// <summary>
+        /// Сохраняет новую картинку в папке всех обложек товаров и удаляет старую (ту, которая была у товара ранее).
+        /// </summary>
         private void SaveImg()
         {
             string targetDir = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "images");

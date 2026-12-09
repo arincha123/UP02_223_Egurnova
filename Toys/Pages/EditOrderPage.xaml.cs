@@ -43,6 +43,9 @@ namespace Toys.Pages
             LoadOrder();
         }
 
+        /// <summary>
+        /// Выводим информацию о имеющихся ПВЗ и статусах заказа, а также в зависимости от того изменяем или создаём новый загружаем информацию о заказе.
+        /// </summary>
         private void LoadOrder()
         {
             ordStats = Core.context.OrderStatus.Select(os => os.Name).ToList();

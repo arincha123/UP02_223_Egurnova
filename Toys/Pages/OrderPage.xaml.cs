@@ -55,7 +55,9 @@ namespace Toys.Pages
                 NavigationService.Navigate(new EditOrderPage(ord));
             }
         }
-
+        /// <summary>
+        /// Обновляет список заказов.
+        /// </summary>
         private void RefreshList()
         {
 
