@@ -46,26 +46,14 @@ namespace Toys.Pages
 
             InitializeComponent();
             DataContext = this;
-
+            Loaded += (s, e) => Page_Loaded(s, e);
 
             LoadFormData();
             LoadProdData();
+           
 
         }
-
-        private void LoadFormData()
-        {
-            productCategories = Core.context.ProductCategory.Select(x => x.Name).ToList();
-            ProdCat.ItemsSource = productCategories;
-
-            productManufs = Core.context.Manufacturer.Select(x => x.Name).ToList();
-            ProdManuf.ItemsSource = productManufs;
-
-            productSuppliers = Core.context.Supplier.Select(x => x.Name).ToList();
-            ProdSup.ItemsSource = productSuppliers;
-        }
-
-        private void LoadProdData()
+        private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if (IsNew)
             {
@@ -85,6 +73,9 @@ namespace Toys.Pages
             }
             else
             {
+                ProdID.Text = CurProd.Id.ToString();
+                ProdID.Visibility = Visibility.Visible;
+                IDTEXT.Visibility = Visibility.Visible;
                 Path.Text = CurProd.PhotoPath;
                 ProdName.Text = CurProd.Name;
                 ProdCat.SelectedItem = ProdCat.Items.Cast<String>().FirstOrDefault(pc => CurProd.ProductCategory.Name == pc);
@@ -99,6 +90,22 @@ namespace Toys.Pages
                 ProdDis.Text = CurProd.Discount.ToString();
                 SaveBtn.Content = "Сохранить";
             }
+        }
+
+        private void LoadFormData()
+        {
+            productCategories = Core.context.ProductCategory.Select(x => x.Name).ToList();
+            ProdCat.ItemsSource = productCategories;
+
+            productManufs = Core.context.Manufacturer.Select(x => x.Name).ToList();
+            ProdManuf.ItemsSource = productManufs;
+
+            productSuppliers = Core.context.Supplier.Select(x => x.Name).ToList();
+            ProdSup.ItemsSource = productSuppliers;
+        }
+
+        private void LoadProdData()
+        {
         }
 
         private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
@@ -141,11 +148,79 @@ namespace Toys.Pages
 
             CurProd.PhotoPath = fileName;
         }
+        private bool ValidateFields()
+        {
+            if (string.IsNullOrWhiteSpace(ProdName.Text))
+            {
+                MessageHelper.ShowWarning("Введите наименование товара.");
+                ProdName.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(ProdDesc.Text))
+            {
+                MessageHelper.ShowWarning("Введите описание товара.");
+                ProdDesc.Focus();
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(ProdUnit.Text))
+            {
+                MessageHelper.ShowWarning("Введите единицу измерения.");
+                ProdUnit.Focus();
+                return false;
+            }
+
+            if (ProdCat.SelectedItem == null)
+            {
+                MessageHelper.ShowWarning("Выберите категорию товара.");
+                return false;
+            }
+
+            if (ProdManuf.SelectedItem == null)
+            {
+                MessageHelper.ShowWarning("Выберите производителя.");
+                return false;
+            }
+
+            if (ProdSup.SelectedItem == null)
+            {
+                MessageHelper.ShowWarning("Выберите поставщика.");
+                return false;
+            }
+
+            if (!decimal.TryParse(ProdPrice.Text, out decimal price) || price < 0)
+            {
+                MessageHelper.ShowWarning("Введите корректную цену (не может быть отрицательной).");
+                ProdPrice.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(ProdQuant.Text, out int quantity) || quantity < 0)
+            {
+                MessageHelper.ShowWarning("Введите корректное количество на складе (не может быть отрицательным).");
+                ProdQuant.Focus();
+                return false;
+            }
+
+            if (!int.TryParse(ProdDis.Text, out int discount) || discount < 0)
+            {
+                MessageHelper.ShowWarning("Введите корректную скидку (не может быть отрицательной).");
+                ProdDis.Focus();
+                return false;
+            }
+
+            return true;
+        }
 
         private void SaveBtn_Click(object sender, RoutedEventArgs e)
         {
             try
             {
+                if (!ValidateFields())
+                {
+                    return;
+                }
                 if (_selectedImagePath != null)
                 {
                     var bmp = new System.Windows.Media.Imaging.BitmapImage(new Uri(_selectedImagePath));
@@ -189,6 +264,14 @@ namespace Toys.Pages
 
         private void DelBtn_Click(object sender, RoutedEventArgs e)
         {
+            bool isInOrder = Core.context.ProductsInOrder.Any(p => p.ProductId == CurProd.Id);
+
+            if (isInOrder)
+            {
+                MessageHelper.ShowError("Этот товар присутствует в заказе, удалить его нельзя.");
+                return;
+            }
+
             var res = MessageBox.Show("Вы уверены, что хотите удалить товар", "Предупреждение", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (res == MessageBoxResult.Yes)
             {
