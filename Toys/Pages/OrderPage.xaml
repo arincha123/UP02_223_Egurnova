@@ -73,7 +73,7 @@
         Height="35"
         Grid.Row="2"
         Grid.ColumnSpan="2"
-        Content="Добавить товар"
+        Content="Добавить заказ"
         Margin="10" 
         Visibility="Collapsed" Click="AddOrd_Click"/>
 

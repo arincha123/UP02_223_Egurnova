@@ -6,7 +6,7 @@
       xmlns:local="clr-namespace:Toys.Pages"
       mc:Ignorable="d" 
       d:DesignHeight="450" d:DesignWidth="800"
-      Title="Редактирование товара">
+      Title="Редактирование товара" Loaded="Page_Loaded">
 
     <Grid Margin="20">
         <Grid.RowDefinitions>
@@ -48,6 +48,24 @@
             HorizontalAlignment="Left"
             Margin="10 0 0 0"
             Content="Назад" Click="BackBtn_Click"/>
+
+        <TextBlock x:Name="IDTEXT" Text="ID"
+            Width="auto"
+            Height="20"
+            Margin="5 0"
+            Grid.Column="1"
+            Grid.Row="0"
+            Visibility="Collapsed"
+            />
+
+        <TextBlock x:Name="ProdID"
+            Width="auto"
+            Height="20"
+            Margin="5 0"
+            Grid.Column="2"
+            Grid.Row="0"
+            Visibility="Collapsed"
+            />
 
         <TextBlock Text="Фото товара: "
                Grid.Column="1"
