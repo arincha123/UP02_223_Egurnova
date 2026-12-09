@@ -46,26 +46,12 @@ namespace Toys.Pages
 
             InitializeComponent();
             DataContext = this;
-
+            Loaded += (s, e) => Page_Loaded(s, e);
 
             LoadFormData();
-            LoadProdData();
 
         }
-
-        private void LoadFormData()
-        {
-            productCategories = Core.context.ProductCategory.Select(x => x.Name).ToList();
-            ProdCat.ItemsSource = productCategories;
-
-            productManufs = Core.context.Manufacturer.Select(x => x.Name).ToList();
-            ProdManuf.ItemsSource = productManufs;
-
-            productSuppliers = Core.context.Supplier.Select(x => x.Name).ToList();
-            ProdSup.ItemsSource = productSuppliers;
-        }
-
-        private void LoadProdData()
+        private void Page_Loaded(object sender, RoutedEventArgs e)
         {
             if (IsNew)
             {
@@ -85,6 +71,9 @@ namespace Toys.Pages
             }
             else
             {
+                ProdID.Text = CurProd.Id.ToString();
+                ProdID.Visibility = Visibility.Visible;
+                IDTEXT.Visibility = Visibility.Visible;
                 Path.Text = CurProd.PhotoPath;
                 ProdName.Text = CurProd.Name;
                 ProdCat.SelectedItem = ProdCat.Items.Cast<String>().FirstOrDefault(pc => CurProd.ProductCategory.Name == pc);
@@ -99,6 +88,18 @@ namespace Toys.Pages
                 ProdDis.Text = CurProd.Discount.ToString();
                 SaveBtn.Content = "Сохранить";
             }
+        }
+
+        private void LoadFormData()
+        {
+            productCategories = Core.context.ProductCategory.Select(x => x.Name).ToList();
+            ProdCat.ItemsSource = productCategories;
+
+            productManufs = Core.context.Manufacturer.Select(x => x.Name).ToList();
+            ProdManuf.ItemsSource = productManufs;
+
+            productSuppliers = Core.context.Supplier.Select(x => x.Name).ToList();
+            ProdSup.ItemsSource = productSuppliers;
         }
 
         private void AddPhotoBtn_Click(object sender, RoutedEventArgs e)
@@ -258,6 +259,14 @@ namespace Toys.Pages
 
         private void DelBtn_Click(object sender, RoutedEventArgs e)
         {
+            bool isInOrder = Core.context.ProductsInOrder.Any(p => p.ProductId == CurProd.Id);
+
+            if (isInOrder)
+            {
+                MessageHelper.ShowError("Этот товар присутствует в заказе, удалить его нельзя.");
+                return;
+            }
+
             var res = MessageBox.Show("Вы уверены, что хотите удалить товар", "Предупреждение", MessageBoxButton.YesNo, MessageBoxImage.Warning);
             if (res == MessageBoxResult.Yes)
             {
