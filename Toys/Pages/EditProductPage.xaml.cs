@@ -69,7 +69,6 @@ namespace Toys.Pages
                 ProdSup.SelectedItem = null;
                 SaveBtn.Content = "Добавить товар";
 
-
             }
             else
             {
