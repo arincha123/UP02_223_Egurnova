@@ -72,7 +72,7 @@
                 VerticalAlignment="Center"
                     Click="OrderBtn_Click"
                     Visibility="Collapsed">
-                <Button.Style>
+                <!--<Button.Style>
                     <Style TargetType="Button">
                         <Setter Property="Visibility" Value="Collapsed"/>
                         <Setter Property="Background" Value="#B8860B"/>
@@ -86,7 +86,7 @@
                             </DataTrigger>
                         </Style.Triggers>
                     </Style>
-                </Button.Style>
+                </Button.Style>-->
             </Button>
         </WrapPanel>
         
