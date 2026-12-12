@@ -10,19 +10,19 @@
         <EntityTypeShape EntityType="ToysDBModel.OrderStatus" Width="1.5" PointX="8" PointY="6.25" IsExpanded="true" />
         <EntityTypeShape EntityType="ToysDBModel.PickupPoint" Width="1.5" PointX="4.125" PointY="7.5" IsExpanded="true" />
         <EntityTypeShape EntityType="ToysDBModel.ProductCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="ToysDBModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
         <EntityTypeShape EntityType="ToysDBModel.Role" Width="1.5" PointX="5.75" PointY="3.125" IsExpanded="true" />
         <EntityTypeShape EntityType="ToysDBModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
-        <AssociationConnector Association="ToysDBModel.FK_Products_Manufacturer" ManuallyRouted="false" />
         <AssociationConnector Association="ToysDBModel.FK_Order_OrderStatus" ManuallyRouted="false" />
         <AssociationConnector Association="ToysDBModel.FK_Order_PickupPoint1" ManuallyRouted="false" />
-        <AssociationConnector Association="ToysDBModel.FK_Products_ProductCategory" ManuallyRouted="false" />
-        <AssociationConnector Association="ToysDBModel.FK_Products_Supplier" ManuallyRouted="false" />
         <EntityTypeShape EntityType="ToysDBModel.User" Width="1.5" PointX="8" PointY="2.75" />
         <AssociationConnector Association="ToysDBModel.FK_Order_User" />
         <AssociationConnector Association="ToysDBModel.FK_User_Role" />
         <EntityTypeShape EntityType="ToysDBModel.ProductsInOrder" Width="1.5" PointX="12.5" PointY="3.375" />
         <AssociationConnector Association="ToysDBModel.FK_ProductsInOrder_Order" />
+        <EntityTypeShape EntityType="ToysDBModel.Products" Width="1.5" PointX="3" PointY="2.25" />
+        <AssociationConnector Association="ToysDBModel.FK_Products_Manufacturer" />
+        <AssociationConnector Association="ToysDBModel.FK_Products_ProductCategory" />
+        <AssociationConnector Association="ToysDBModel.FK_Products_Supplier" />
         <AssociationConnector Association="ToysDBModel.FK_ProductsInOrder_Products1" />
       </Diagram>
     </edmx:Diagrams>

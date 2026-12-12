@@ -57,14 +57,16 @@ namespace Toys.Pages
             {
                 Path.Text = null;
                 ProdName.Text = null;
-                ProdCat = null;
                 ProdDesc.Text = null;
-                ProdManuf = null;
-                ProdSup = null;
                 ProdPrice.Text = null;
                 ProdUnit.Text = null;
                 ProdQuant.Text = null;
                 ProdDis.Text = null;
+
+
+                ProdCat.SelectedItem = null;
+                ProdManuf.SelectedItem = null;
+                ProdSup.SelectedItem = null;
                 SaveBtn.Content = "Добавить товар";
 
 
@@ -231,8 +233,9 @@ namespace Toys.Pages
                     SaveImg();
                 }
 
-
+                
                 CurProd.Name = ProdName.Text;
+                CurProd.Article = "";
                 CurProd.ProductCategoryId = Core.context.ProductCategory.FirstOrDefault(pc => pc.Name == ProdCat.SelectedItem.ToString()).Id;
                 CurProd.Description = ProdDesc.Text;
                 CurProd.ManufacturerId = Core.context.Manufacturer.FirstOrDefault(pm => pm.Name == ProdManuf.SelectedItem.ToString()).Id;
