@@ -10,20 +10,20 @@
         <EntityTypeShape EntityType="BicycleDBModel.OrderStatus" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
         <EntityTypeShape EntityType="BicycleDBModel.PickupPoint" Width="1.5" PointX="0.75" PointY="11.75" IsExpanded="true" />
         <EntityTypeShape EntityType="BicycleDBModel.ProductCategory" Width="1.5" PointX="0.75" PointY="6.375" IsExpanded="true" />
-        <EntityTypeShape EntityType="BicycleDBModel.Products" Width="1.5" PointX="3" PointY="2.375" IsExpanded="true" />
         <EntityTypeShape EntityType="BicycleDBModel.ProductsInOrder" Width="1.5" PointX="5.25" PointY="3.25" IsExpanded="true" />
         <EntityTypeShape EntityType="BicycleDBModel.Role" Width="1.5" PointX="1.5" PointY="17.5" IsExpanded="true" />
         <EntityTypeShape EntityType="BicycleDBModel.Supplier" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
         <EntityTypeShape EntityType="BicycleDBModel.User" Width="1.5" PointX="0.75" PointY="14.125" IsExpanded="true" />
-        <AssociationConnector Association="BicycleDBModel.FK_Products_Manufacturer" ManuallyRouted="false" />
         <AssociationConnector Association="BicycleDBModel.FK_Order_OrderStatus" ManuallyRouted="false" />
         <AssociationConnector Association="BicycleDBModel.FK_Order_PickupPoint" ManuallyRouted="false" />
         <AssociationConnector Association="BicycleDBModel.FK_Order_User" ManuallyRouted="false" />
         <AssociationConnector Association="BicycleDBModel.FK_ProductsInOrder_Order" ManuallyRouted="false" />
-        <AssociationConnector Association="BicycleDBModel.FK_Products_ProductCategory" ManuallyRouted="false" />
-        <AssociationConnector Association="BicycleDBModel.FK_Products_Supplier" ManuallyRouted="false" />
-        <AssociationConnector Association="BicycleDBModel.FK_ProductsInOrder_Products" ManuallyRouted="false" />
         <AssociationConnector Association="BicycleDBModel.FK_User_Role" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="BicycleDBModel.Products" Width="1.5" PointX="3" PointY="2.25" />
+        <AssociationConnector Association="BicycleDBModel.FK_Products_Manufacturer" />
+        <AssociationConnector Association="BicycleDBModel.FK_Products_ProductCategory" />
+        <AssociationConnector Association="BicycleDBModel.FK_Products_Supplier" />
+        <AssociationConnector Association="BicycleDBModel.FK_ProductsInOrder_Products" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
