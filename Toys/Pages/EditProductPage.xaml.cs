@@ -57,10 +57,10 @@ namespace Toys.Pages
             {
                 Path.Text = null;
                 ProdName.Text = null;
-                ProdCat = null;
+                ProdCat.SelectedItem = null;
                 ProdDesc.Text = null;
-                ProdManuf = null;
-                ProdSup = null;
+                ProdManuf.SelectedItem = null;
+                ProdSup.SelectedItem = null;
                 ProdPrice.Text = null;
                 ProdUnit.Text = null;
                 ProdQuant.Text = null;
@@ -232,6 +232,7 @@ namespace Toys.Pages
 
 
                 CurProd.Name = ProdName.Text;
+                CurProd.Article = "";
                 CurProd.ProductCategoryId = Core.context.ProductCategory.FirstOrDefault(pc => pc.Name == ProdCat.SelectedItem.ToString()).Id;
                 CurProd.Description = ProdDesc.Text;
                 CurProd.ManufacturerId = Core.context.Manufacturer.FirstOrDefault(pm => pm.Name == ProdManuf.SelectedItem.ToString()).Id;
